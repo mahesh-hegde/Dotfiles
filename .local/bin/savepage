@@ -1,0 +1,13 @@
+#!/bin/sh
+mkdir -p saved_pages
+cd saved_pages/
+link=$1
+title=$2
+wget -E -H -k -p $link
+cd ..
+# add page name to index.html
+link=${link#https://}
+link=${link#http://}
+echo "<p><pre><a href=\"saved_pages/${link}\">${title:-link}</a><br/></pre></p>" >> index.html
+zip -r saved_pages.zip saved_pages/* index.html
+
