@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e -x
+version=$1
+checksum=$2
+
+if [[ -z $version ]]
+then
+	echo "Please specify version"	
+	exit 1
+fi
+
+if [[ -z $checksum ]]
+then
+	echo "Please specify checksum"
+	exit 1
+fi
+
+file="go${version}.linux-amd64.tar.gz"
+wget --continue "https://go.dev/dl/$file"
+echo $checksum $file > ${file}.sha256
+sha256sum -c ${file}.sha256
+tar xf $file -C ~/.local
+rm $file ${file}.sha256
