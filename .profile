@@ -39,7 +39,7 @@ done
 export ANDROID_SDK_ROOT=$HOME/.local/AndroidSdk/
 export GOPATH="$HOME/Code/Go"
 
-export PATH=$PATH:$GOPATH/bin
+export PATH=$PATH:$GOPATH/bin:$HOME/.local/depot_tools/
 
 export MANPATH=~/.local/share/man:$MANPATH
 
