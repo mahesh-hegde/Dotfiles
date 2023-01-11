@@ -1,0 +1,22 @@
+#!/bin/bash
+IMAGE=node:latest
+CONTAINER_NAME=node_devel
+HOST_NAME=node_devel
+
+PS_RUNNING=$(docker ps -a -q --filter name=$CONTAINER_NAME --filter status=running)
+PS_EXITED=$(docker ps -a -q  --filter name=$CONTAINER_NAME --filter status=exited)
+
+## Remove any exited containers
+if [[ -n "$PS_EXITED" ]]
+then
+	docker rm $PS_EXITED
+fi
+
+if [[ -n "$PS_RUNNING" ]]
+then
+	docker exec -it $CONTAINER_NAME ${@:-bash}
+else
+docker run -it -h $HOST_NAME -w /root -v $HOME/Code/Web:/root\
+	-p 8081:8080 -p 5000:5000 --name $CONTAINER_NAME $IMAGE ${@:-bash}
+fi
+
