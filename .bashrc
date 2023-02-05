@@ -31,8 +31,10 @@ shopt -s checkwinsize
 #[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # set variable identifying the chroot you work in (used in the prompt below)
-if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
-    debian_chroot=$(cat /etc/debian_chroot)
+if [ "$OSTYPE" = "linux-gnu" ]; then
+	if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    	debian_chroot=$(cat /etc/debian_chroot)
+	fi
 fi
 
 # set a fancy prompt (non-color, unless we know we "want" color)
@@ -56,17 +58,19 @@ if [ -n "$force_color_prompt" ]; then
     fi
 fi
 
-source /etc/bash_completion.d/git-prompt
-export GIT_PS1_SHOWDIRTYSTATE=1
-export GIT_PS1_SHOWUPSTREAM=1
-export GIT_PS1_SHOWCOLORHINTS=1
+if [[ "$OSTYPE" = "linux-gnu" ]]; then
+	source /etc/bash_completion.d/git-prompt
+	export GIT_PS1_SHOWDIRTYSTATE=1
+	export GIT_PS1_SHOWUPSTREAM=1
+	export GIT_PS1_SHOWCOLORHINTS=1
 
-if [ "$color_prompt" = yes ]; then
-	PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] ${orange}$(__git_ps1 "[%s] ")${default}\n$ '
-else
-    PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+	if [ "$color_prompt" = yes ]; then
+		PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] ${orange}$(__git_ps1 "[%s] ")${default}\n$ '
+	else
+		PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+	fi
+	unset color_prompt force_color_prompt
 fi
-unset color_prompt force_color_prompt
 
 # If this is an xterm set the title to user@host:dir
 case "$TERM" in
@@ -232,11 +236,34 @@ _fzf_comprun() {
   esac
 }
 
-source /usr/share/doc/fzf/examples/completion.bash
-source /usr/share/doc/fzf/examples/key-bindings.bash
+if [[ "$OSTYPE" = "linux-gnu" ]];
+then
+	source /usr/share/doc/fzf/examples/completion.bash
+	source /usr/share/doc/fzf/examples/key-bindings.bash
+fi
+
 eval "$(gh completion -s bash)"
 
 ## Alias for dotfile management.
 ## https://news.ycombinator.com/item?id=11071754
-alias config='git --git-dir=$HOME/Code/Dotfiles --work-tree=$HOME'
+
+if [[ "$OSTYPE" = msys ]]; then
+	_dotfile_dir="$HOME/AppData/Local/Configuration"
+else
+	_dotfile_dir="$HOME/Code/Dotfiles"
+fi
+
+alias config="git --git-dir=$_dotfile_dir --work-tree=$HOME"
+
+if [[ "$OSTYPE" = msys ]]; then
+	_aux_script_dir=$HOME/AppData/Local/BashScripts
+else
+	_aux_script_dir=$HOME/.local/bash_scripts
+fi
+
+if [[ -d "$_aux_script_dir" ]]; then
+	for i in $_aux_script_dir/*; do
+		source $i
+	done
+fi
 
