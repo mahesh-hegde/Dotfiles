@@ -61,8 +61,9 @@ fi
 if [[ "$OSTYPE" = "linux-gnu" ]]; then
 	source /etc/bash_completion.d/git-prompt
 	export GIT_PS1_SHOWDIRTYSTATE=1
-	export GIT_PS1_SHOWUPSTREAM=1
+	export GIT_PS1_SHOWUPSTREAM="verbose"
 	export GIT_PS1_SHOWCOLORHINTS=1
+	export GIT_PS1_SHOWUNTRACKEDFILES=1
 
 	if [ "$color_prompt" = yes ]; then
 		PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] ${orange}$(__git_ps1 "[%s] ")${default}\n$ '
@@ -267,3 +268,5 @@ if [[ -d "$_aux_script_dir" ]]; then
 	done
 fi
 
+alias k=kubectl
+complete -o default -F __start_kubectl k
