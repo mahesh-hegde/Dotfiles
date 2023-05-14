@@ -1,0 +1,189 @@
+apt install httrack
+apt install httrack-doc httraqt
+apt install wget2 httrack
+apt install git-doc
+apt install proot
+apt install zram-tools
+apt install ricks-amdgpu-utils
+apt install libgd-dev
+apt install mpich
+apt install openmpi-bin
+apt install libopenmpi-dev
+apt install aqemu
+apt install virt-manager
+apt install imagemagick
+apt install ncdu
+apt install gparted
+apt install xserver-xephyr
+apt install ruby-dev
+apt install icewm
+apt install falkon
+apt install espeak-ng
+apt install zenity
+apt install netsurf-gtk links2
+apt install gitlab-cli
+apt install ghostwriter
+apt install task-lxqt-desktop
+apt install connman
+apt install pdfcrack
+apt install fonts-recommended
+apt install fonts-indic
+apt install speedtest-cli
+apt install ffmpegthumbs
+apt install vokoscreen
+apt install shellcheck
+apt install ufw gufw
+apt install python3-tk
+apt install aria2
+apt install uidmap
+apt install -y libapparmor-dev
+apt install dosfstools ntfs-3g
+apt install lshw
+apt install mesa-utils
+apt install neofetch
+apt install plasma-workspace-wayland
+apt install sway swaybg swayidle
+apt-get install -y kubectl
+apt install task-lxqt-desktop
+apt install nm-tray
+apt install qt5-style-kvantum-themes
+apt install xbindkeys-config
+apt install libopencl-clang* opencl-c-headers opencl-1.2-man-doc
+apt install libopenmpi* openmpi*
+apt install irssi
+apt install git cmake dialog
+apt install plasma-desktop-dev plasma-sdk
+apt install libdiscover-dev
+apt install qttools5-dev-tools
+apt install qttools5-dev
+apt install libkf5*-dev
+apt install qtbase5-private-dev
+apt install libpolkit-gobject-1-dev
+apt install libpolkit-agent-1-dev
+apt install libqt5waylandclient5-dev
+apt install libxcb-res0-dev
+apt install libxcb-icccm4-dev
+apt install libgcrypt20-dev
+apt install weechat weechat-matrix
+apt install qtquickcontrols2-5-dev
+apt install libxcb-sync-dev
+apt install plasma-wayland-protocols
+apt install libwayland-client-extra++0
+apt install meson
+apt install opengl-4-man-doc
+apt install opencl-headers
+apt install mesa-opencl-icd
+apt install clinfo
+apt install ocl-icd-opencl-dev
+apt install qemu-system-x86 libvirt0
+apt install libvirt-clients
+apt install libvirt-daemon
+apt-get install -y ebtables
+apt install libvirt-daemon-system
+apt install qemu qemu-kvm libvirt-clients libvirt-daemon-system virtinst bridge-utils
+apt install uuid-runtime
+apt install python3-pip
+apt install kdevelop kdevelop-python
+apt install kcachegrind
+apt install ipython3 jupyter-notebook
+apt install python3-pyls python3-pyls-black
+apt install apt-file apt-doc
+apt install info
+apt install plasma-browser-integration
+apt install dnsdist
+apt install ragel
+apt install g++ libboost-all-dev libtool make pkg-config default-libmysqlclient-dev libssl-dev libluajit-5.1-dev python3-venv
+apt install bison
+apt install flex
+apt install bear
+apt install bind9-dnsutils bind9-utils
+apt install lcov
+apt install x264
+apt install ffcvt
+apt install libavcodec-extra
+apt install freeglut3-dev
+apt install tcpdump
+apt install libopencv-dev
+apt install python3-opencv
+apt install nmap
+apt install time
+apt install httpie
+apt install scanmem
+apt install ocrmypdf
+apt install code
+apt install powerdevil
+apt install howdoi
+apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+apt install -y dbus-user-session fuse-overlayfs slirp4netns
+apt install clang-format
+apt install cloc
+apt install flatpak
+apt install plasma-discover-backend-flatpak
+apt install plasma-discover-backend-fwupd
+apt install cloudflare-warp
+apt install wireguard
+apt install jq
+apt install links2
+apt install tor
+apt install tree
+apt install repo
+apt install openjdk-11-doc
+apt install retext
+apt install xsltproc
+apt install sudo
+apt-get install --no-install-recommends kde-plasma-desktop
+apt install vim
+apt install task-kde-desktop
+apt install systemsettings
+apt install netselect-apt
+apt install task-kde-desktop
+apt install build-essential tldr clang-11 libclang-11-dev default-jdk fzf ripgrep
+apt install systemsettings
+apt install plymouth plymouth-theme-breeze kde-config-plymouth
+apt install firmware-linux
+apt install kde-config-sddm kde-config-gtk-style kde-config-screenlocker kde-config-mobile-networking
+apt install sddm-theme-breeze
+apt install grub-theme-breeze
+apt install grub2-splashimages
+apt install qml-module-org-kde-newstuff
+apt install kwin-x11
+apt install git git-extras
+apt install clang-tools
+apt install vim-solarized
+apt install libpam-kwallet5
+apt install plymouth-themes
+apt install apt-file
+apt install netsurf-fb
+apt install smplayer
+apt install bluez-tools bluez
+apt install bluedevil
+apt install okular-extra-backends
+apt install zim
+apt install abiword
+apt install artha
+apt install ksystemlog
+apt install syncthing-gtk
+apt install kpartx
+apt install partitionmanager
+apt install grub-customizer
+apt install htop hwinfo
+apt install maven
+apt-get install clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+apt install clangd-11
+apt install clangd
+apt install gh -y
+apt install plasma-discover
+apt install synaptic
+apt install gimagereader
+apt install kde-config-gtk-style*
+apt install breeze-gtk-theme
+apt install tesseract-ocr-eng
+apt install khotkeys
+apt install kdeconnect
+apt install kio-extras
+apt install vim-gtk
+apt install fonts-font-awesome
+apt install fonts-firacode
+apt install fonts-mononoki
+apt install fonts-hermit
+apt install texstudio
