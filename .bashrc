@@ -16,8 +16,8 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=100000
+HISTTIMEFORMAT="%c: "
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -25,10 +25,10 @@ shopt -s checkwinsize
 
 # If set, the pattern "**" used in a pathname expansion context will
 # match all files and zero or more directories and subdirectories.
-#shopt -s globstar
+shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
-#[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ "$OSTYPE" = "linux-gnu" ]; then
@@ -263,8 +263,14 @@ else
 fi
 
 if [[ -d "$_aux_script_dir" ]]; then
-	for i in $_aux_script_dir/*; do
-		source $i
+	for custom_script in $_aux_script_dir/*; do
+		[[ -f "$custom_script" ]] && source $custom_script
+	done
+fi
+
+if [[ -d "${_aux_script_dir}/${HOSTNAME}" ]]; then
+	for host_specific_script in $_aux_script_dir/$HOSTNAME/*; do
+		[[ -f "$host_specific_script" ]] && source $host_specific_script
 	done
 fi
 

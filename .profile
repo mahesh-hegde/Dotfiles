@@ -28,18 +28,24 @@ flutter
 go
 )
 
+_add_local_path_to_end() {
+	bin="$HOME/.local/$1/bin"
+	export PATH=$PATH:$bin
+}
+
+_add_local_path_to_begin() {
+	bin="$HOME/.local/$1/bin"
+	export PATH=$bin:$PATH
+}
+
 # Add all custom installed applications
 for i in ${custom_software[@]}
 do
-	bin=$HOME/.local/$i/bin
-	export PATH=$PATH:$bin
-	unset bin
+	_add_local_path_to_end $i
 done
 
 export ANDROID_SDK_ROOT=$HOME/.local/AndroidSdk/
 export GOPATH="$HOME/Code/Go"
-
 export PATH=$PATH:$GOPATH/bin:$HOME/.local/depot_tools/
-
 export MANPATH=~/.local/share/man:$MANPATH
 

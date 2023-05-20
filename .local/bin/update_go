@@ -19,5 +19,6 @@ file="go${version}.linux-amd64.tar.gz"
 wget --continue "https://go.dev/dl/$file"
 echo $checksum $file > ${file}.sha256
 sha256sum -c ${file}.sha256
+rm -rf ~/.local/go/
 tar xf $file -C ~/.local
 rm $file ${file}.sha256
