@@ -205,6 +205,11 @@ gd() {
 	go doc --all $@ | less
 }
 
+## ytdlp download playlist with subs
+ytdlp-download-playlist() {
+	yt-dlp --write-auto-subs --sub-langs="en.*" --embed-subs --embed-metadata --format 22 $@
+}
+
 # Options to fzf command
 export FZF_COMPLETION_OPTS='--border --info=inline'
 
