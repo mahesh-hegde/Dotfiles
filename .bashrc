@@ -244,7 +244,8 @@ _fzf_comprun() {
 
 if [[ "$OSTYPE" = "linux-gnu" ]];
 then
-	source /usr/share/doc/fzf/examples/completion.bash
+	_fzf_completion_script=/usr/share/doc/fzf/examples/completion.bash
+	[[ -f $_fzf_completion_script ]] && source $_fzf_completion_script
 	source /usr/share/doc/fzf/examples/key-bindings.bash
 fi
 
