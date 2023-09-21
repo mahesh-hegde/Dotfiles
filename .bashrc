@@ -59,14 +59,8 @@ if [ -n "$force_color_prompt" ]; then
 fi
 
 if [[ "$OSTYPE" = "linux-gnu" ]]; then
-	source /etc/bash_completion.d/git-prompt
-	export GIT_PS1_SHOWDIRTYSTATE=1
-	export GIT_PS1_SHOWUPSTREAM="verbose"
-	export GIT_PS1_SHOWCOLORHINTS=1
-	export GIT_PS1_SHOWUNTRACKEDFILES=1
-
 	if [ "$color_prompt" = yes ]; then
-		PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] ${orange}$(__git_ps1 "[%s] ")${default}\n$ '
+		PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\] \n$ '
 	else
 		PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
 	fi
@@ -282,3 +276,24 @@ fi
 
 alias k=kubectl
 complete -o default -F __start_kubectl k
+
+
+export USE_BASH_GIT_PROMPT=${USE_BASH_GIT_PROMPT:-1}
+if [[ -f "$HOME/.local/bash-git-prompt/gitprompt.sh" ]] && [[ "$USE_BASH_GIT_PROMPT" -ne 0 ]]
+then
+	GIT_PROMPT_FETCH_REMOTE_STATUS=0
+	GIT_PROMPT_ONLY_IN_REPO=1
+	source ~/.local/bash-git-prompt/gitprompt.sh
+	## use clone command: git clone https://github.com/magicmonty/bash-git-prompt.git ~/.bash-git-prompt --depth=1
+else
+	echo "Using default git prompt"
+	source /etc/bash_completion.d/git-prompt
+	export GIT_PS1_SHOWDIRTYSTATE=1
+	export GIT_PS1_SHOWUPSTREAM="verbose"
+	export GIT_PS1_SHOWCOLORHINTS=1
+	export GIT_PS1_SHOWUNTRACKEDFILES=1
+	__remove_suffix=' \n$ '
+	PS1_NONL="${PS1%"${__remove_suffix}"}"
+	export PS1="${PS1_NONL} "'${orange}$(__git_ps1 [%s])${default} \n$ '
+fi
+export GIT_PROMPT_THEME=Solarized
