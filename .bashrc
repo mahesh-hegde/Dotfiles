@@ -296,4 +296,4 @@ else
 	PS1_NONL="${PS1%"${__remove_suffix}"}"
 	export PS1="${PS1_NONL} "'${orange}$(__git_ps1 [%s])${default} \n$ '
 fi
-export GIT_PROMPT_THEME=Solarized
+export GIT_PROMPT_THEME="Custom"
