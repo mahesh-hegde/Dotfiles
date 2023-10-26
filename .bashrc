@@ -80,12 +80,12 @@ esac
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
-    #alias dir='dir --color=auto'
+    alias dir='dir --color=auto'
     #alias vdir='vdir --color=auto'
 
     alias grep='grep --color=auto'
-    #alias fgrep='fgrep --color=auto'
-    #alias egrep='egrep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
 fi
 
 # colored GCC warnings and errors
@@ -97,6 +97,15 @@ alias la='ls -A'
 alias l='ls -CF'
 
 alias ..='cd ..'
+
+P() {
+	if [[ -z "$1" ]]
+	then
+		popd
+	else
+		pushd "$1"
+	fi
+}
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -256,6 +265,7 @@ fi
 
 alias config="git --git-dir=$_dotfile_dir --work-tree=$HOME"
 
+## TODO: Replace this by $LOCAL_DIR/diaspora/unsynced/bash_init_scripts
 if [[ "$OSTYPE" = msys ]]; then
 	_aux_script_dir=$HOME/AppData/Local/BashScripts
 else
@@ -297,3 +307,4 @@ else
 	export PS1="${PS1_NONL} "'${orange}$(__git_ps1 [%s])${default} \n$ '
 fi
 export GIT_PROMPT_THEME="Custom"
+
