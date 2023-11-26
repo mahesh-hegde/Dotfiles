@@ -287,9 +287,14 @@ fi
 alias k=kubectl
 complete -o default -F __start_kubectl k
 
-
-export USE_BASH_GIT_PROMPT=${USE_BASH_GIT_PROMPT:-1}
-if [[ -f "$HOME/.local/bash-git-prompt/gitprompt.sh" ]] && [[ "$USE_BASH_GIT_PROMPT" -ne 0 ]]
+export USE_PROMPTSYNTH=${USE_PROMPTSYNTH:-1}
+export USE_BASH_GIT_PROMPT=${USE_BASH_GIT_PROMPT:-0}
+if [[ -f "$HOME/.local/bin/promptsynth" ]] && [[ "$USE_PROMPTSYNTH" -ne 0 ]]
+then
+	__remove_suffix=' \n$ '
+	PS1_NONL="${PS1%"${__remove_suffix}"}"
+	export PS1="${PS1_NONL} "'$(promptsynth)\n$ '
+elif [[ -f "$HOME/.local/bash-git-prompt/gitprompt.sh" ]] && [[ "$USE_BASH_GIT_PROMPT" -ne 0 ]]
 then
 	GIT_PROMPT_FETCH_REMOTE_STATUS=0
 	GIT_PROMPT_ONLY_IN_REPO=1
