@@ -28,6 +28,20 @@ local function set_python_path(path)
   end
 end
 
+vim.lsp.config['pyrefly'] = {
+  cmd = { 'pyrefly', 'lsp' },
+  filetypes = { 'python' },
+  root_markers = {
+    'pyrefly.toml',
+    'pyproject.toml',
+    'setup.py',
+    'setup.cfg',
+    'requirements.txt',
+    'Pipfile',
+    '.git',
+  },
+}
+
 vim.lsp.config['pyright'] = {
   cmd = { 'pyright-langserver', '--stdio' },
   filetypes = { 'python' },
@@ -70,7 +84,7 @@ vim.lsp.config['pyright'] = {
   end,
 }
 
-vim.lsp.enable('pyright')
+vim.lsp.enable('pyrefly')
 
 -- Make it little easier to view diagnostics
 vim.keymap.set('n', '<C-d>', vim.diagnostic.open_float, { noremap = true, silent = true })
@@ -90,3 +104,4 @@ vim.diagnostic.config({
   underline = true,
   update_in_insert = true, -- false?
 })
+
