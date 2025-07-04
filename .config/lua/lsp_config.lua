@@ -1,16 +1,3 @@
-lsp_clangd = {
-  cmd = {'clangd', '--background-index', '--offset-encoding=utf-8', "--header-insertion=iwyu", "--completion-style=detailed", "--function-arg-placeholders"},
-  root_markers = {'compile_commands.json', '.git'},
-  filetypes = {'c++', 'c', 'cpp'},
-  capabilities = {
-    textDocument = {
-      editsNearCursor = true,
-      semanticTokens = {
-        multilineTokenSupport = true,
-      },
-    }
-  },
-}
 local function set_python_path(path)
   local clients = vim.lsp.get_clients {
     bufnr = vim.api.nvim_get_current_buf(),
@@ -26,62 +13,88 @@ local function set_python_path(path)
   end
 end
 
-lsp_pyrefly = {
-  cmd = { 'pyrefly', 'lsp' },
-  filetypes = { 'python' },
-  root_markers = {
-    'pyrefly.toml',
-    'pyproject.toml',
-    'setup.py',
-    'setup.cfg',
-    'requirements.txt',
-    'Pipfile',
-    '.git',
-  },
-}
-
-lsp_pyright = {
-  cmd = { 'pyright-langserver', '--stdio' },
-  filetypes = { 'python' },
-  root_markers = {
-    'pyproject.toml',
-    'setup.py',
-    'setup.cfg',
-    'requirements.txt',
-    'Pipfile',
-    'pyrightconfig.json',
-    '.git',
-  },
-  settings = {
-    python = {
-      analysis = {
-        autoSearchPaths = true,
-        useLibraryCodeForTypes = true,
-        diagnosticMode = 'openFilesOnly',
+lsp_configs = {
+  clangd = {
+      enabled = true,
+      cmd = {'clangd', '--background-index', '--offset-encoding=utf-8', "--header-insertion=iwyu", "--completion-style=detailed", "--function-arg-placeholders"},
+      root_markers = {'compile_commands.json', '.git'},
+      filetypes = {'c++', 'c', 'cpp'},
+      capabilities = {
+          textDocument = {
+              editsNearCursor = true,
+              semanticTokens = {
+                  multilineTokenSupport = true,
+              },
+          }
       },
-    },
   },
-  on_attach = function(client, bufnr)
-    vim.api.nvim_buf_create_user_command(bufnr, 'LspPyrightOrganizeImports', function()
-      client:exec_cmd({
-        command = 'pyright.organizeimports',
-        arguments = { vim.uri_from_bufnr(bufnr) },
-      })
-    end, {
-      desc = 'Organize Imports',
-    })
-    vim.api.nvim_buf_create_user_command(bufnr, 'LspPyrightSetPythonPath', set_python_path, {
-      desc = 'Reconfigure pyright with the provided python path',
-      nargs = 1,
-      complete = 'file',
-    })
-    venv = vim.env.VIRTUAL_ENV
-    if venv then
-        set_python_path(venv .. '/bin/python')
-    end
-  end,
-}
+  pyright = {
+      enabled = false,
+      cmd = { 'pyright-langserver', '--stdio' },
+      filetypes = { 'python' },
+      root_markers = {
+          'pyproject.toml',
+          'setup.py',
+          'setup.cfg',
+          'requirements.txt',
+          'Pipfile',
+          'pyrightconfig.json',
+          '.git',
+      },
+      settings = {
+          python = {
+              analysis = {
+                  autoSearchPaths = true,
+                  useLibraryCodeForTypes = true,
+                  diagnosticMode = 'openFilesOnly',
+              },
+          },
+      },
+      on_attach = function(client, bufnr)
+          vim.api.nvim_buf_create_user_command(bufnr, 'LspPyrightOrganizeImports', function ()
+              client:exec_cmd({
+                  command = 'pyright.organizeimports',
+                  arguments = { vim.uri_from_bufnr(bufnr) },
+              })
+            end, {desc = 'Organize Imports'})
+          
+          vim.api.nvim_buf_create_user_command(bufnr, 'LspPyrightSetPythonPath', set_python_path, {
+              desc = 'Reconfigure pyright with the provided python path',
+              nargs = 1,
+              complete = 'file',
+          })
 
+          -- setup venv if set in environment
+          venv = vim.env.VIRTUAL_ENV
+          if venv then
+              set_python_path(venv .. '/bin/python')
+          end
+      end,
+  },
+  pyrefly = {
+      enabled = true,
+      cmd = { 'pyrefly', 'lsp' },
+      filetypes = { 'python' },
+      root_markers = {'pyproject.toml', 'setup.py', 'setup.cfg', 'requirements.txt', '.git'}
+  },
+  bash = {
+	  enabled = true,
+	  cmd = {'bash-language-server', 'start'},
+	  filetypes = {'sh', 'bash'},
+	  -- root_markers = {'.git'}
+  },
+  gopls =  {
+	  enabled = true,
+	  cmd = {'gopls', 'serve'},
+	  filetypes = {'go'},
+  }
+  -- 'yaml-language-server' = {}
+  -- 'nodejs' = {}
+  -- 'ruby-language-server' = {}
+  -- 'gopls' = {}
+  -- 'lua-lsp' = {}
+  -- 'powershell-lsp' = {}
+}
 
 -- Make it little easier to view diagnostics
 vim.keymap.set('n', '<C-d>', vim.diagnostic.open_float, { noremap = true, silent = true })
@@ -103,34 +116,25 @@ vim.diagnostic.config({
 })
 
 if vim.lsp and vim.lsp.config ~= nil then
-    vim.lsp.config['cpp-clangd'] = lsp_clangd
-    vim.lsp.enable('cpp-clangd')
-
-    vim.lsp.config['pyright'] = lsp_pyright
-    -- not enabling pyright cause it requires installing nodejs package
-
-    vim.lsp.config['pyrefly'] = lsp_pyrefly
-    vim.lsp.enable('pyrefly')
+    for name, conf in pairs(lsp_configs) do
+        if conf.enabled then
+            vim.lsp.config[name] = conf
+        end
+    end
 else
-    -- TODO: Use old neovim API (vim.lsp.start based on filetype)
-    vim.api.nvim_create_autocmd('FileType', {
-      pattern = { 'c', 'cpp', 'c++' },
-      callback = function()
-        vim.lsp.start(lsp_clangd)
-        vim.bo.omnifunc = 'v:lua.vim.lsp.omnifunc'
-      end,
-    })
-
-    vim.api.nvim_create_autocmd('FileType', {
-      pattern = { 'python' },
-      callback = function()
-        vim.lsp.start(lsp_pyrefly)
-        vim.bo.omnifunc = 'v:lua.vim.lsp.omnifunc'
-      end,
-    })
-
-    -- End language-specific LSP configuration
-    -- From the docs: set LSP attach hook
+    -- Older versions of neovim
+    for name, conf in pairs(lsp_configs) do
+        if conf.enabled then
+            vim.api.nvim_create_autocmd('FileType', {
+                pattern = conf.filetypes,
+                callback = function()
+                    vim.lsp.start(lsp_configs[name])
+                    vim.bo.omnifunc = 'v:lua.vim.lsp.omnifunc'
+                end,
+            })
+        end
+    end
+    -- From the docs: set LSP attach hooks for completion, hover etc...
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function(args)
         local bufnr = args.buf
@@ -140,6 +144,14 @@ else
         end
         if client.server_capabilities.definitionProvider then
           vim.bo[bufnr].tagfunc = "v:lua.vim.lsp.tagfunc"
+        end
+      end,
+    })
+    vim.api.nvim_create_autocmd('LspAttach', {
+      callback = function(args)
+        local client = vim.lsp.get_client_by_id(args.data.client_id)
+        if client.server_capabilities.hoverProvider then
+          vim.keymap.set('n', 'K', vim.lsp.buf.hover, { buffer = args.buf })
         end
       end,
     })

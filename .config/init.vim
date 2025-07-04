@@ -58,7 +58,7 @@ set hidden
 "" (like in normal text editor).
 set whichwrap=b,s,<,>,[,]
 
-colorscheme slate
+colorscheme zellner
 :autocmd InsertEnter * set cursorline
 :autocmd InsertLeave * set nocursorline
 :inoremap jk 
