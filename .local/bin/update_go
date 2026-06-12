@@ -17,9 +17,15 @@ fi
 
 file="go${version}.linux-amd64.tar.gz"
 wget --continue "https://go.dev/dl/$file"
-echo $checksum $file > ${file}.sha256
-sha256sum -c ${file}.sha256
-[[ -d "~/.local/go" ]] && rm -rf "~/.local/go/"
-tar xf $file -C ~/.local
-rm $file ${file}.sha256
+echo "$checksum" "$file" > "${file}.sha256"
+sha256sum -c "${file}.sha256"
+[[ -d "$HOME/.local/go" ]] && rm -rf "$HOME/.local/go/"
+
+if [[ -d "$HOME/.local/go" ]]; then
+	echo "Existing directory not yet removed"
+	exit 1
+fi
+
+tar xf "$file" -C ~/.local
+rm "$file" "${file}.sha256"
 

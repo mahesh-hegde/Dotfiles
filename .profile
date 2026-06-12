@@ -25,7 +25,9 @@ custom_software=(
 AndroidSdk/cmdline-tools/latest
 intellij
 flutter
+protobuf
 go
+ollama
 )
 
 _add_local_path_to_end() {
@@ -50,3 +52,8 @@ mkdir -p $GOPATH
 export PATH=$PATH:$GOPATH/bin:$HOME/.local/depot_tools/
 export MANPATH=~/.local/share/man:$MANPATH
 
+test -f ~/.cargo/env && . "$HOME/.cargo/env"
+umask 0027
+
+# opam configuration
+test -r /home/mahesh/.opam/opam-init/init.sh && . /home/mahesh/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true

@@ -313,3 +313,93 @@ else
 fi
 export GIT_PROMPT_THEME="Custom"
 
+vnvmake() {
+
+	python -m venv .venv
+	echo ".venv" >> .git/info/exclude
+}
+
+vnv() {
+	source .venv/bin/activate
+}
+
+if [[ -e /usr/bin/fdfind ]]; then
+	alias fd="fdfind"
+fi
+
+## Commands for my usual MySQL setups
+
+mysqlup() {
+	source ~/.local/unshared/mysql_vars.env
+	_repo_root=$(git rev-parse --show-toplevel) && \
+	docker compose -f $_repo_root/tool/mysql-compose.yml up -d $@
+}
+
+mysqldown() {
+	source ~/.local/unshared/mysql_vars.env
+	_repo_root=$(git rev-parse --show-toplevel) && \
+	docker compose -f $_repo_root/tool/mysql-compose.yml down $@
+}
+
+mysqlcli() {
+	source ~/.local/unshared/mysql_vars.env
+	mycli -D appdb -u $MYSQL_USER -h 127.0.0.1 -p "$MYSQL_PASSWORD"
+}
+
+## Commands for my usual PG setups
+
+postgresup() {
+	source ~/.local/unshared/postgres_vars.env
+	_repo_root=$(git rev-parse --show-toplevel) && \
+	docker compose -f $_repo_root/tool/postgres-compose.yml up -d $@
+}
+
+postgresdown() {
+	source ~/.local/unshared/postgres_vars.env
+	_repo_root=$(git rev-parse --show-toplevel) && \
+	docker compose -f $_repo_root/tool/mysql-compose.yml down $@
+}
+
+postgrescli() {
+	source ~/.local/unshared/postgres_vars.env
+	pgcli --port 5432 --dbname ${1?"DB NAME NEEDED"} -u $POSTGRES_USER -h 127.0.0.1
+		# "$POSTGRES_PASSWORD"
+}
+
+## Single letter aliases for most common commands
+alias py="python3"
+alias g="git"
+alias d="docker"
+
+if [ "$OSTYPE" = "linux-gnu" ]; then
+	alias pbcopy="xsel -ib"
+	alias pbpaste="xsel -ob"
+fi
+
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+## TODO: add this to profile
+export PATH="$PATH:/home/mahesh/.local/share/gem/ruby/3.0.0/bin"
+
+function docker_ollama() {
+docker run -d -v $HOME/.ollama:$HOME/.ollama -e HOME -u "$(id -u):$(id -g)" -p 11435:11434 --name ollama ollama/ollama
+}
+
+activate-oneapi() {
+  source /opt/intel/oneapi/setvars.sh
+}
+
+export EDITOR="code --wait --new-window"
+if [[ -e $HOME/.cargo/env ]]; then
+  . "$HOME/.cargo/env"
+fi
+
+complete -C `which aws_completer` aws || true
+
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
