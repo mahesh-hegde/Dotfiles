@@ -47,9 +47,10 @@ do
 done
 
 export ANDROID_SDK_ROOT=$HOME/.local/AndroidSdk/
-export GOPATH="$HOME/Code/Go"
-mkdir -p $GOPATH
-export PATH=$PATH:$GOPATH/bin:$HOME/.local/depot_tools/
+if [ -d "$HOME/Code/Go" ]; then
+  export GOPATH="$HOME/Code/Go"
+  export PATH=$PATH:$GOPATH/bin:$HOME/.local/depot_tools/
+fi
 export MANPATH=~/.local/share/man:$MANPATH
 
 test -f ~/.cargo/env && . "$HOME/.cargo/env"
