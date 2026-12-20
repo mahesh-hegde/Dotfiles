@@ -245,14 +245,14 @@ _fzf_comprun() {
   esac
 }
 
-if [[ "$OSTYPE" = "linux-gnu" ]];
+if which fzf 2> /dev/null;
 then
-	_fzf_completion_script=/usr/share/doc/fzf/examples/completion.bash
-	[[ -f $_fzf_completion_script ]] && source $_fzf_completion_script
-	source /usr/share/doc/fzf/examples/key-bindings.bash
+	source <(fzf --bash)
 fi
 
-eval "$(gh completion -s bash)"
+if which gh 2> /dev/null; then
+	eval "$(gh completion -s bash)"
+fi
 
 ## Alias for dotfile management.
 ## https://news.ycombinator.com/item?id=11071754
