@@ -313,3 +313,8 @@ else
 fi
 export GIT_PROMPT_THEME="Custom"
 
+if [[ "$TERM_PROGRAM" != "vscode" ]]; then
+    export EDITOR=vim
+    export VISUAL=vim
+fi
+
